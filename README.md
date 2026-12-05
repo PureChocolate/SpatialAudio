@@ -25,7 +25,7 @@ reviewed by an AI mentor. Personal study notes are kept out of the repo.
 | M1 | Track focused window position → azimuth/distance across monitors | **done** — Win32 window/monitor tracking, live azimuth readout (front-arc model, ±70° stage) |
 | M2 | Spatializer v1: interaural time delay + level panning | **done** — ITD ring-buffer delay + equal-power ILD; audio follows the focused window; direction verified by ear |
 | M3 | HRTF: true 3D audio via convolution with measured head filters | **done** — KEMAR HRIR loader; direct-form convolution; from-scratch radix-2 FFT/IFFT + overlap-add; azimuth→HRIR lookup with per-direction crossfade and temporal smoothing; 44.1k→48k IR resampling; audio follows the focused window. xUnit DSP suite (19 tests) |
-| Visualizer (M3.5–M3.6) | Named-pipe telemetry + a graphical OpenGL visualizer | **in progress** — telemetry/console frame done; OpenGL 3.3 app (window, shaders, first quad) underway |
+| Visualizer (M3.5–M3.6) | Named-pipe telemetry + a graphical OpenGL visualizer | **in progress** — telemetry frame/codec done (incl. 96-band spectrum contract); OpenGL 3.3 app: window, shaders, animating quad |
 | M4 | Polish: smoothing, config, standalone .exe | not started |
 | M5 (stretch) | Per-app audio routing via virtual cable | not started |
 | M6 (stretch) | GUI: window map + speaker positions | not started |
@@ -54,9 +54,10 @@ Chu2 headphones → you hear the mix spatialized, ~100 ms delayed.
 
 ## Tests
 
-`dotnet test` runs the suite (29 tests): FFT vs the direct DFT, IFFT round-trips,
+`dotnet test` runs the suite (33 tests): FFT vs the direct DFT, IFFT round-trips,
 the convolution theorem, overlap-add vs direct convolution, the HRIR
 lookup/crossfade, and the KEMAR loader regression — plus the telemetry
-codec/taps/transport and the visualizer's spectrum-mapping core. Tests that need
+codec/taps/transport (including the 96-band spectrum contract), the post-gain
+spectrum analyzer, and the visualizer's spectrum-mapping core. Tests that need
 the dataset skip automatically when `data/` is absent, so CI stays green without
 it.
