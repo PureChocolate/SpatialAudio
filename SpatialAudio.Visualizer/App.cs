@@ -10,6 +10,8 @@ namespace SpatialAudio.Visualizer
         GL _gl = null!;
         IInputContext? _input = null;
         GlRenderer? _renderer;
+        double _fpsWindowStart = 0;
+        int _frames = 0;
         public static void Run()
         {
             using var app = new App();
@@ -36,11 +38,15 @@ namespace SpatialAudio.Visualizer
         void OnRender(double dt)
         {
             _gl.Clear(ClearBufferMask.ColorBufferBit);
+            _frames++;
+            double elapsed = _window.Time - _fpsWindowStart;
             _renderer?.Render((float) _window.Time);
-            if(dt > 0)
+            if(elapsed > 1.0)
             {
-                double fps = 1.0 / dt;
+                double fps = _frames / elapsed;
                 _window.Title = $"SpatialAudio Visualizer | fps: {fps:F0}";
+                _frames = 0;
+                _fpsWindowStart = _window.Time;
             }
         }
 
