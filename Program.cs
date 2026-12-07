@@ -54,6 +54,7 @@ namespace SpatialAudio{
             if (int.TryParse(Console.ReadLine(), out c) && 1 <= c && c <= devices.Count)
             {
                 WasapiLoopbackCapture capture = new WasapiLoopbackCapture(devices[c - 1]);
+                Spatializer.InitSpectrum(capture.WaveFormat.SampleRate);
                 Console.WriteLine("Pick output device:");
                 int o = -1;
                 if (int.TryParse(Console.ReadLine(), out o) && o != c && 1 <= o && o <= devices.Count)

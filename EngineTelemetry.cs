@@ -18,6 +18,7 @@ namespace SpatialAudio
             _frame.LevelR = Spatializer.OutputLevelR;
 
             Spatializer.GetHRTFMagnitude(_frame.MagL, _frame.MagR);
+            Spatializer.GetSpectrum(_frame.SpectrumL, _frame.SpectrumR);
             return _frame;
         }
     }

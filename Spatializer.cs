@@ -1,6 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using System.Numerics;
-using System.Runtime.InteropServices;
+﻿using System.Numerics;
+using SpatialAudio.Telemetry;
 
 namespace SpatialAudio
 {
@@ -45,6 +44,7 @@ namespace SpatialAudio
         internal static float[] _HtImL = new float[1024];
         internal static float[] _HtReR = new float[1024];
         internal static float[] _HtImR = new float[1024];
+        private static SpectrumAnalyzer? _spectrum;
         private static bool _filterPrimed = false;
         private const float MasterGain = 4f;
 
@@ -94,6 +94,8 @@ namespace SpatialAudio
             for (int i = 0; i < _scratch.Length; i++) _scratch[i] *= MasterGain;
             OutputLevelL = PeakLevel(_scratch, 0);
             OutputLevelR = PeakLevel(_scratch, 1);
+            _spectrum?.Push(_scratch, _scratch.Length / 2);
+            _spectrum?.Analyze();
             Buffer.BlockCopy(_scratch, 0, _processed,0,_scratch.Length*4);
             return _processed;
         }
@@ -559,6 +561,26 @@ namespace SpatialAudio
             {
                 magL[i] = MathF.Sqrt(MathF.Pow(_HImL[i],2) + MathF.Pow(_HReL[i], 2));
                 magR[i] = MathF.Sqrt(MathF.Pow(_HImR[i], 2) + MathF.Pow(_HReR[i], 2));
+            }
+        }
+
+        public static void InitSpectrum(int sampleRate)
+        {
+            _spectrum = new SpectrumAnalyzer(sampleRate);
+        }
+
+        public static void GetSpectrum(float[] destL, float[] destR)
+        {
+            if(_spectrum == null)
+            {
+                Array.Clear(destL, 0, SpectrumBands.Count);
+                Array.Clear(destR, 0, SpectrumBands.Count);
+                return;
+            }
+            else
+            {
+                Array.Copy(_spectrum.BandsL, destL, SpectrumBands.Count);
+                Array.Copy(_spectrum.BandsR, destR, SpectrumBands.Count);
             }
         }
 

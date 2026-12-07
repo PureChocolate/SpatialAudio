@@ -82,5 +82,26 @@ namespace SpatialAudio.Tests
 
             Assert.All(analyzer.BandsL, v => Assert.True(v < 1e-4f, $"band was {v}"));
         }
+
+        [Fact]
+        public void Push_ZerosFirst1024Frames()
+        {
+            const int sampleRate = 48000;
+            const float hz = 937.5f;
+            var analyzer = new SpectrumAnalyzer(sampleRate);
+
+            float[] interleaved = new float[2048 * 2];
+            for(int i = 1024; i < 2048; i++)
+            {
+                interleaved[(2 * i)] = MathF.Sin(2f * MathF.PI * hz * i / sampleRate);
+            }
+
+            analyzer.Push(interleaved, 2048);
+            analyzer.Analyze();
+
+            int expected = BandContaining(hz);
+            Assert.Equal(expected, ArgMax(analyzer.BandsL));
+            Assert.True(analyzer.BandsL[expected] > 0.9f, $"peak was {analyzer.BandsL[expected]}");
+        }
     }
 }

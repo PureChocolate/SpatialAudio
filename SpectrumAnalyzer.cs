@@ -7,14 +7,14 @@ namespace SpatialAudio
         public float[] BandsL { get; }
         public float[] BandsR { get; }
 
-        private float[] _histL;
-        private float[] _histR;
+        private readonly float[] _histL;
+        private readonly float[] _histR;
         private int _histPos;
-        private float[] _window;
-        private float[] _re;
-        private float[] _im;
-        private int[] _loBin;
-        private int[] _hiBin;
+        private readonly float[] _window;
+        private readonly float[] _re;
+        private readonly float[] _im;
+        private readonly int[] _loBin;
+        private readonly int[] _hiBin;
 
         private const int FFTSize = 1024;
 
@@ -64,7 +64,7 @@ namespace SpatialAudio
                 _histPos = (_histPos + 1) & 1023;
             }
         }
-        public void AnalyzeChannel(float[] hist, float[] bands)
+        private void AnalyzeChannel(float[] hist, float[] bands)
         {
             Array.Clear(_im, 0, _im.Length);
 
