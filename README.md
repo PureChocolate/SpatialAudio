@@ -54,7 +54,7 @@ Chu2 headphones → you hear the mix spatialized, ~100 ms delayed.
 
 ## Tests
 
-`dotnet test` runs the suite (35 tests): FFT vs the direct DFT, IFFT round-trips,
+`dotnet test` runs the suite (38 tests): FFT vs the direct DFT, IFFT round-trips,
 the convolution theorem, overlap-add vs direct convolution, the HRIR
 lookup/crossfade, and the KEMAR loader regression — plus the telemetry
 codec/taps/transport (including the 96-band spectrum contract), the post-gain
