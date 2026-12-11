@@ -40,7 +40,7 @@ namespace SpatialAudio.Visualizer
             _gl.Clear(ClearBufferMask.ColorBufferBit);
             _frames++;
             double elapsed = _window.Time - _fpsWindowStart;
-            _renderer?.Render((float) _window.Time);
+            _renderer?.Render(null, 1f);
             if(elapsed > 1.0)
             {
                 double fps = _frames / elapsed;
